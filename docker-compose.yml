@@ -1,0 +1,16 @@
+services:
+  zyrox:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_PATH: /data/zyrox.db
+      AI_API_KEY: ${AI_API_KEY:-}
+      AI_BASE_URL: ${AI_BASE_URL:-https://api.openai.com/v1}
+      AI_MODEL: ${AI_MODEL:-gpt-4o-mini}
+    volumes:
+      - zyrox_data:/data
+    restart: unless-stopped
+
+volumes:
+  zyrox_data:
